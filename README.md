@@ -17,6 +17,7 @@ references/                       # 详细方法与字段说明
   exception_handling.md           #   异常矩阵与降级处置
   method_and_gain.md              #   方法命名、创新对照、增益验证协议
 scripts/                          # 可运行脚本
+  run_all.py                      #   单入口：建稿→渲染→数字核对→run.log→change_log→result.json
   build_deck.py                   #   从 page_plan.json 建稿
   edit_deck.py                    #   局部编辑 + 版本化副本 + 逐页 diff
   evidence_check.py               #   页面数字 ↔ 证据映射一致性核对
@@ -33,7 +34,12 @@ examples/README.md                # 最小调用示例（标注为示例）
 ```bash
 pip install -r requirements.txt     # 安装 python-pptx
 
-# 建稿
+# 单入口（推荐）：建稿→渲染→数字核对→result.json
+python scripts/run_all.py --case /input/case.json \
+  --plan page_plan.json --evidence evidence_map.json \
+  --template template.pptx --out /app/output
+
+# 分步
 python scripts/build_deck.py --plan page_plan.json \
   --template template.pptx --out deck.pptx --notes-dump speaker_notes.md
 
