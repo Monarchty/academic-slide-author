@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PagePlan",
+  "type": "object",
+  "required": ["main_line", "audience", "time_minutes", "target_slides", "pages"],
+  "properties": {
+    "main_line": {"type": "string", "description": "一句话主线：问题→方法→结果→限制→结论"},
+    "audience": {"type": "string", "enum": ["导师", "评审", "同行", "基金评审", "答辩委员会", "其他"]},
+    "time_minutes": {"type": "number"},
+    "target_slides": {"type": "integer", "minimum": 1},
+    "language": {"type": "string", "description": "页面与讲稿语言，如 zh-CN / en"},
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "claim", "role", "bullets", "source_refs", "speaker_notes"],
+        "properties": {
+          "index": {"type": "integer", "minimum": 1},
+          "claim": {"type": "string", "description": "一句话页级主张，作为本页标题"},
+          "role": {"type": "string", "enum": ["background", "problem", "gap", "method", "result", "limitation", "conclusion", "outlook", "appendix"]},
+          "bullets": {"type": "array", "items": {"type": "string"}, "maxItems": 6},
+          "figure": {"type": ["string", "null"], "description": "引用图编号，如 Figure 3"},
+          "table": {"type": ["string", "null"], "description": "引用表编号，如 Table 2"},
+          "source_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["type", "ref"],
+              "properties": {
+                "type": {"type": "string", "enum": ["page", "section", "figure", "table", "equation", "reference"]},
+                "ref": {"type": "string"}
+              }
+            }
+          },
+          "speaker_notes": {"type": "string", "description": "本页讲什么、如何过渡、预计用时"}
+        }
+      }
+    }
+  }
+}
